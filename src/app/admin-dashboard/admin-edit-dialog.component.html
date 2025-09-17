@@ -1,0 +1,116 @@
+<div class="dialog-background">
+  <div class="dialog-card">
+    
+    <!-- Top Bar with Add + Search -->
+    <div class="top-bar">
+      <button mat-flat-button class="add-btn" (click)="openAddDialog()">
+        ➕ Add
+      </button>
+      <div class="search-box">
+        <input type="text" placeholder="Search items..." [(ngModel)]="searchText" />
+        <button (click)="onSearch()">
+          🔍
+        </button>
+      </div>
+    </div>
+
+    <!-- Title -->
+    <h2 mat-dialog-title class="dialog-title">
+      {{ data.mode === 'add' ? '➕ Add Item' : '✏ Edit Item' }}
+    </h2>
+
+    <!-- Form -->
+    <form [formGroup]="form" class="dialog-form" (ngSubmit)="save()">
+      <mat-dialog-content class="dialog-content">
+
+        <!-- Name -->
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Item Name</mat-label>
+          <input matInput formControlName="name" placeholder="Enter item name" />
+          <mat-error *ngIf="form.get('name')?.hasError('required')">
+            Item name is required
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Description -->
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Description</mat-label>
+          <textarea
+            matInput
+            formControlName="description"
+            placeholder="Enter item description"
+            rows="3"
+          ></textarea>
+        </mat-form-field>
+
+        <!-- Price -->
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Price</mat-label>
+          <input type="number" matInput formControlName="price" placeholder="Enter price" />
+          <mat-error *ngIf="form.get('price')?.hasError('required')">
+            Price is required
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Category -->
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Category</mat-label>
+          <mat-select formControlName="categoryId">
+            <mat-option *ngFor="let cat of categories" [value]="cat.id">
+              {{ cat.name }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="form.get('categoryId')?.hasError('required')">
+            Category is required
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Veg/Non-Veg -->
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Type</mat-label>
+          <mat-select formControlName="veg">
+            <mat-option [value]="true">🌱 Veg</mat-option>
+            <mat-option [value]="false">🍖 Non-Veg</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Image URL -->
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Image URL</mat-label>
+          <input matInput formControlName="imageUrl" placeholder="Paste image URL" />
+        </mat-form-field>
+
+        <!-- Active -->
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="active">
+            <mat-option [value]="true">✅ Active</mat-option>
+            <mat-option [value]="false">🚫 Inactive</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+      </mat-dialog-content>
+
+      <!-- Actions -->
+      <mat-dialog-actions align="end" class="dialog-actions">
+        <button
+          mat-stroked-button
+          type="button"
+          (click)="close()"
+          class="cancel-btn"
+        >
+          Cancel
+        </button>
+        <button
+          mat-flat-button
+          color="primary"
+          type="submit"
+          [disabled]="form.invalid"
+          class="save-btn"
+        >
+          {{ data.mode === 'add' ? '➕ Add' : '💾 Save' }}
+        </button>
+      </mat-dialog-actions>
+    </form>
+  </div>
+</div>

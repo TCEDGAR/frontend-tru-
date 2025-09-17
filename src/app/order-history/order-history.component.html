@@ -1,0 +1,94 @@
+<div class="auth-page">
+  <!-- Background Elements -->
+  <div class="auth-background">
+    <div class="wave-shape"></div>
+    <div class="floating-food food-1"></div>
+    <div class="floating-food food-2"></div>
+    <div class="floating-food food-3"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="auth-container order-history-container">
+    <!-- Page Header -->
+    <div class="auth-header">
+      <h2 class="auth-title">📜 Your Order History</h2>
+      <p class="auth-subtitle">All your previous orders at a glance</p>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="elegant-loading">
+      <div class="loading-spinner"></div>
+      <p>Loading your order history...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && (!orders || orders.length === 0)" class="error-card elegant-card">
+      <div class="error-icon">🗂️</div>
+      <h3>No past orders</h3>
+      <p>Once you place orders, they will appear here</p>
+      <button mat-raised-button color="primary" class="elegant-submit-btn" (click)="goHome()">
+        Go to Home
+      </button>
+    </div>
+
+    <!-- Order Cards -->
+    <div *ngIf="!isLoading && orders && orders.length > 0" class="order-grid">
+      <div class="auth-card order-card" *ngFor="let order of orders">
+        <!-- Card Header -->
+        <div class="order-card-header">
+          <h3>Order #{{ order.id }}</h3>
+          <span class="detail-value">{{ order.placedAt | date:'MM/dd/yy, h:mm a' }}</span>
+        </div>
+
+        <!-- Card Body -->
+        <div class="order-card-body">
+          <div class="detail-row">
+            <span class="detail-label">Subtotal</span>
+            <span class="detail-value">₹{{ order.total || order.Total || 0 }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Tax (5%)</span>
+            <span class="detail-value">₹{{ ((order.total || order.Total || 0) * 0.05).toFixed(2) }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Delivery Fee</span>
+            <span class="detail-value">₹{{ (order.total || order.Total || 0) > 0 ? 50 : 0 }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Total Amount</span>
+            <span class="detail-value amount">₹{{ getFinalTotal(order) }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Status</span>
+            <span class="detail-value"
+                  [class.completed]="order.status === 'Completed'"
+                  [class.pending]="order.status === 'Placed' || order.status === 'Pending'"
+                  [class.cancelled]="order.status === 'Cancelled'">
+              {{ order.status }}
+            </span>
+          </div>
+
+          <!-- Items Ordered -->
+          <div class="order-items">
+            <h3 class="items-title">Items</h3>
+            <div class="items-list">
+              <div class="order-item" *ngFor="let item of order.items">
+                <div class="item-info">
+                  <span class="item-name">{{ item.menuItemName || item.MenuItemName }}</span>
+                  <span class="item-quantity">× {{ item.quantity || item.Quantity }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="order-card-footer">
+          <button mat-raised-button color="primary" class="elegant-submit-btn" (click)="viewOrderDetails(order)">
+            👁️ View Details
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
